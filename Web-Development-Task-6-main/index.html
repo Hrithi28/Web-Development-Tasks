@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <span class="label-tag">// contact</span>
+        <h1>Say Hello<span class="dot">.</span></h1>
+        <p class="subtitle">Fill in the form — I'll get back to you.</p>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <!-- Name -->
+        <div class="field" id="field-name">
+          <label for="name">Full Name</label>
+          <div class="input-wrap">
+            <input type="text" id="name" name="name" placeholder="e.g. Hrithika Sharma" autocomplete="name"/>
+            <span class="input-line"></span>
+          </div>
+          <p class="error-msg" id="err-name"></p>
+        </div>
+
+        <!-- Email -->
+        <div class="field" id="field-email">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"/>
+            <span class="input-line"></span>
+          </div>
+          <p class="error-msg" id="err-email"></p>
+        </div>
+
+        <!-- Message -->
+        <div class="field" id="field-message">
+          <label for="message">Message</label>
+          <div class="input-wrap">
+            <textarea id="message" name="message" rows="5" placeholder="What's on your mind?"></textarea>
+            <span class="input-line"></span>
+          </div>
+          <p class="error-msg" id="err-message"></p>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <span class="btn-text">Send Message</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <!-- Success Banner -->
+      <div class="success-banner" id="successBanner" aria-live="polite" hidden>
+        <span class="success-icon">✓</span>
+        <div>
+          <strong>Message sent!</strong>
+          <p>Thanks for reaching out. This is a demo — no email was actually sent.</p>
+        </div>
+        <button class="reset-btn" id="resetBtn" aria-label="Send another message">↺</button>
+      </div>
+    </div>
+
+    <div class="side-note">
+      <div class="note-item"><span>01</span><p>All validation is client-side JS</p></div>
+      <div class="note-item"><span>02</span><p>Regex used for email format check</p></div>
+      <div class="note-item"><span>03</span><p>No data is sent anywhere</p></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

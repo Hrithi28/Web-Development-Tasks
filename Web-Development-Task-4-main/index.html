@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCraft Studio — Web Dev Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-brand">TechCraft<span>.</span></div>
+
+    <!-- Hamburger Button (hidden on desktop) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Hire Us</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">✦ Est. 2020 — Salem, India</div>
+    <h1 class="hero-title">We Build<br/><em>Digital</em><br/>Products.</h1>
+    <p class="hero-sub">Full-stack development, UI design, and scalable web architecture for startups and enterprises.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a Project</a>
+      <a href="#work" class="btn-ghost">View Work →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>120+</span><p>Projects Delivered</p></div>
+      <div class="stat"><span>98%</span><p>Client Satisfaction</p></div>
+      <div class="stat"><span>5yr</span><p>Industry Experience</p></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <p class="section-label">What We Do</p>
+      <h2>Our Core Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Web Development</h3>
+        <p>Modern, performant websites built with React, Next.js, and cutting-edge tooling.</p>
+      </div>
+      <div class="service-card featured">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Pixel-perfect interfaces grounded in user research and accessibility standards.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>App Development</h3>
+        <p>Cross-platform mobile apps that deliver native-quality experience on all devices.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Cloud & DevOps</h3>
+        <p>Scalable infrastructure, CI/CD pipelines, and 24/7 monitoring for your product.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-header">
+      <p class="section-label">Portfolio</p>
+      <h2>Recent Work</h2>
+    </div>
+    <div class="work-grid">
+      <div class="work-card tall">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#1a1a2e,#16213e);">
+          <span>E-Commerce Platform</span>
+        </div>
+        <div class="work-meta">
+          <h4>ShopFlow</h4>
+          <p>React · Node.js · Stripe</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#2d1b69,#11998e);">
+          <span>SaaS Dashboard</span>
+        </div>
+        <div class="work-meta">
+          <h4>DataPulse</h4>
+          <p>Next.js · Supabase · Tailwind</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#b91c1c,#f59e0b);">
+          <span>Mobile Banking App</span>
+        </div>
+        <div class="work-meta">
+          <h4>NeoBank</h4>
+          <p>React Native · Firebase</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <div class="about-img-inner">
+        <div class="blob"></div>
+        <div class="team-label">10-person team</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="section-label">About Us</p>
+      <h2>Crafted with code,<br/>driven by design.</h2>
+      <p>We are a boutique web development studio based in Salem, Tamil Nadu. We partner with ambitious companies to design and build exceptional digital products — from MVPs to full enterprise platforms.</p>
+      <ul class="about-list">
+        <li>✓ Agile delivery with weekly check-ins</li>
+        <li>✓ Post-launch support included</li>
+        <li>✓ Transparent, fixed-scope pricing</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Get In Touch</p>
+      <h2>Ready to build<br/>something great?</h2>
+      <p>Drop us a message and we'll get back to you within 24 hours.</p>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <input type="text" placeholder="Project Type (e.g. Web App, E-Commerce)" />
+        <textarea placeholder="Tell us about your project..." rows="4"></textarea>
+        <button type="submit" class="btn-primary">Send Message ✦</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">TechCraft<span>.</span></div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 TechCraft Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

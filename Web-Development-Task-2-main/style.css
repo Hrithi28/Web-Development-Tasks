@@ -1,0 +1,569 @@
+/* ══════════════════════════════════════════════════
+   DOIT — To-Do App Stylesheet
+   Aesthetic: warm paper-notebook, tactile, calm
+   Concepts: CSS Variables, Flexbox, Grid, Transitions,
+             Animations, Pseudo-elements
+   ══════════════════════════════════════════════════ */
+
+/* ── 1. CSS CUSTOM PROPERTIES ─────────────────────── */
+:root {
+  --clr-bg:         #faf7f2;
+  --clr-paper:      #fffef9;
+  --clr-border:     #e8e0d0;
+  --clr-shadow:     rgba(120, 100, 60, 0.10);
+  --clr-text:       #2c2417;
+  --clr-muted:      #9e8f78;
+  --clr-accent:     #e07b3a;     /* warm orange */
+  --clr-accent-lt:  #fdf0e6;
+  --clr-green:      #4c9e6e;
+  --clr-green-lt:   #eaf5ef;
+  --clr-red:        #d04a3a;
+  --clr-red-lt:     #fdecea;
+  --clr-line:       #f0ebe0;
+
+  --font-hand:      'Caveat', cursive;
+  --font-ui:        'Instrument Sans', sans-serif;
+
+  --radius-sm:      6px;
+  --radius-md:      12px;
+  --radius-lg:      20px;
+  --radius-xl:      28px;
+
+  --ease:           cubic-bezier(0.34, 1.36, 0.64, 1);  /* spring */
+  --ease-out:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── 2. RESET & BASE ──────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ── 3. BACKGROUND BLOBS ──────────────────────────── */
+.page-bg {
+  position: fixed;            /* fixed — stays behind everything */
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;         /* absolute within fixed parent */
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+.blob-1 {
+  width: 500px; height: 500px;
+  background: #f5c89a;
+  top: -120px; right: -100px;
+}
+.blob-2 {
+  width: 400px; height: 400px;
+  background: #c5e0d4;
+  bottom: -80px; left: -80px;
+}
+
+/* ── 4. APP CARD ──────────────────────────────────── */
+.app {
+  position: relative;         /* relative — z-index above blobs */
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: var(--clr-paper);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--clr-border);
+  box-shadow:
+    0 2px 4px var(--clr-shadow),
+    0 12px 40px var(--clr-shadow);
+  overflow: hidden;
+
+  /* Ruled paper lines via repeating linear-gradient */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 39px,
+    var(--clr-line) 39px,
+    var(--clr-line) 40px
+  );
+  background-attachment: local;
+}
+
+/* ── 5. HEADER ────────────────────────────────────── */
+.app__header {
+  display: flex;               /* Flexbox */
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem 0.75rem;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-paper);
+}
+
+.app__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app__logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  background: var(--clr-accent);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.app__title {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: 0.02em;
+}
+
+.app__date {
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+/* ── 6. STATS STRIP ───────────────────────────────── */
+.stats-strip {
+  display: flex;               /* Flexbox */
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.75rem;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-accent-lt);
+  position: relative;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 40px;
+}
+
+.stat__num {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--clr-accent);
+  line-height: 1;
+  transition: transform 0.25s var(--ease);
+}
+
+.stat__lbl {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-muted);
+  font-weight: 600;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--clr-border);
+}
+
+.progress-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--clr-border);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-green));
+  border-radius: 100px;
+  width: 0%;
+  transition: width 0.5s var(--ease-out);
+}
+
+/* ── 7. FILTER TABS ───────────────────────────────── */
+.filters {
+  display: flex;               /* Flexbox */
+  gap: 0.25rem;
+  padding: 0.75rem 1.75rem;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-paper);
+}
+
+.filter-btn {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+  letter-spacing: 0.03em;
+}
+.filter-btn:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+}
+.filter-btn--active {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: #fff;
+}
+
+/* ── 8. TASK LIST ─────────────────────────────────── */
+.task-list {
+  list-style: none;
+  min-height: 60px;
+  padding: 0.5rem 0;
+}
+
+/* ── 9. TASK ITEM ─────────────────────────────────── */
+.task-item {
+  display: flex;               /* Flexbox */
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.75rem;
+  border-bottom: 1px solid var(--clr-line);
+  animation: slideIn 0.35s var(--ease) both;
+  transition: background 0.2s, opacity 0.3s;
+  position: relative;
+}
+
+/* Entry animation */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Exit animation (added via JS) */
+.task-item--removing {
+  animation: slideOut 0.3s var(--ease-out) both;
+}
+@keyframes slideOut {
+  to { opacity: 0; transform: translateX(24px) scaleY(0.85); }
+}
+
+.task-item:hover { background: var(--clr-accent-lt); }
+
+/* Custom checkbox */
+.task-check {
+  /* Hide native checkbox — accessibility preserved via label */
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.2s var(--ease);
+  background: transparent;
+}
+.task-check:hover {
+  border-color: var(--clr-accent);
+}
+.task-check:checked {
+  background: var(--clr-green);
+  border-color: var(--clr-green);
+}
+.task-check:checked::after {
+  content: '';
+  position: absolute;         /* absolute within relative checkbox */
+  left: 5px; top: 2px;
+  width: 7px; height: 11px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Completed state */
+.task-item--done .task-text {
+  text-decoration: line-through;
+  color: var(--clr-muted);
+  font-weight: 400;
+}
+.task-item--done .task-check {
+  /* already styled via :checked */
+}
+
+/* Priority badge */
+.task-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.task-badge--new {
+  background: var(--clr-accent-lt);
+  color: var(--clr-accent);
+  border: 1px solid var(--clr-accent);
+}
+
+/* Delete button */
+.task-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--clr-muted);
+  font-size: 1rem;
+  flex-shrink: 0;
+  opacity: 0;                  /* hidden until hover */
+  transition: opacity 0.2s, background 0.15s, color 0.15s;
+}
+.task-item:hover .task-delete {
+  opacity: 1;
+}
+.task-delete:hover {
+  background: var(--clr-red-lt);
+  color: var(--clr-red);
+}
+
+/* ── 10. EMPTY STATE ──────────────────────────────── */
+.empty-state {
+  display: none;              /* shown via JS */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  gap: 0.75rem;
+}
+.empty-state.visible { display: flex; }
+
+.empty-state__icon {
+  font-size: 2.5rem;
+  opacity: 0.3;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.empty-state__text {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--clr-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── 11. INPUT AREA ───────────────────────────────── */
+.input-area {
+  display: flex;               /* Flexbox */
+  gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-paper);
+}
+
+.input-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.task-input {
+  width: 100%;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.task-input::placeholder {
+  color: var(--clr-muted);
+  font-weight: 400;
+}
+.task-input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px var(--clr-accent-lt);
+}
+
+.char-count {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  color: var(--clr-muted);
+  pointer-events: none;
+  transition: color 0.2s;
+}
+.char-count.warning { color: var(--clr-red); }
+
+/* Add button */
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 1.25rem;
+  background: var(--clr-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s var(--ease);
+  box-shadow: 0 2px 8px rgba(224, 123, 58, 0.3);
+}
+.add-btn:hover {
+  background: #c96828;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(224, 123, 58, 0.4);
+}
+.add-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.add-btn__icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* ── 12. FOOTER ACTIONS ───────────────────────────── */
+.footer-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1.75rem;
+  background: var(--clr-paper);
+}
+
+.ghost-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+  letter-spacing: 0.02em;
+}
+.ghost-btn:hover {
+  color: var(--clr-text);
+  background: var(--clr-border);
+}
+.ghost-btn--danger:hover {
+  color: var(--clr-red);
+  background: var(--clr-red-lt);
+}
+
+/* ── 13. TOAST ────────────────────────────────────── */
+.toast {
+  position: fixed;             /* fixed — overlays everything */
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--clr-text);
+  color: #faf7f2;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  padding: 0.65rem 1.25rem;
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── 14. MEDIA QUERIES ─────────────────────────────── */
+@media (max-width: 480px) {
+  body { padding: 0.75rem 0.5rem 3rem; }
+
+  .app { border-radius: var(--radius-lg); }
+
+  .app__header { padding: 1.25rem 1.25rem 0.6rem; }
+  .filters, .stats-strip, .input-area, .footer-actions {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .task-item { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+  .add-btn__text { display: none; }     /* icon-only on mobile */
+  .add-btn { padding: 0 1rem; }
+
+  .task-delete { opacity: 1; }          /* always visible on mobile */
+}
+
+/* ── 15. ANIMATIONS / TRANSITIONS SUMMARY ─────────── */
+/* Used: slideIn, slideOut, float, progress bar width, stats bounce */
+
+/* Stat number bounce on update */
+@keyframes statBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.stat__num.bump { animation: statBounce 0.3s var(--ease) both; }
